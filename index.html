@@ -128,7 +128,8 @@
         .controls {
             display: flex;
             gap: 15px;
-            margin-bottom: 20px;
+            /* 將 margin-bottom 替換為 margin-top，用於與重置按鈕隔開 */
+            margin-top: 20px; 
         }
 
         /* 模式切換按鈕樣式 */
@@ -161,7 +162,8 @@
 
         /* 狀態訊息樣式 */
         #status-message {
-            margin-top: 15px;
+            /* 調整 margin-top 以與按鈕組隔開 */
+            margin-top: 10px; 
             font-size: 1.5rem;
             font-weight: bold;
             color: #d1d5db;
@@ -197,17 +199,22 @@
 </head>
 <body>
     <div class="gomoku-container">
-        <!-- 模式切換控制項 -->
+        <!-- 棋盤區塊 (保持在最上方) -->
+        <div class="gomoku-board" id="gomoku-board">
+            <!-- 棋盤方格將由 JavaScript 生成 -->
+        </div>
+
+        <!-- 重置按鈕 (保持在棋盤下方) -->
+        <button id="reset-button">重新開始遊戲</button>
+
+        <!-- 模式切換控制項 (移動至下方) -->
         <div class="controls">
             <button id="mode-pvc" class="mode-button">與電腦對戰 (PvC)</button>
             <button id="mode-pvp" class="mode-button active">與人類對戰 (PvP)</button>
         </div>
 
+        <!-- 狀態訊息 (移動至最下方) -->
         <div id="status-message"></div>
-        <div class="gomoku-board" id="gomoku-board">
-            <!-- 棋盤方格將由 JavaScript 生成 -->
-        </div>
-        <button id="reset-button">重新開始遊戲</button>
     </div>
 
     <script>
